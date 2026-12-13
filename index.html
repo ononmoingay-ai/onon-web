@@ -845,7 +845,7 @@ document.addEventListener('change',async e=>{const t=e.target;
   if(!t.dataset||!['tc','td'].includes(t.dataset.act))return;const u=S.users.find(x=>x.uid===t.dataset.uid);if(!u)return;
   try{if(t.dataset.act==='tc'){const courses={...(u.courses||{}),[t.dataset.cid]:t.checked};await B.updateUser(u.uid,{courses});u.courses=courses;toast(`${t.checked?'Đã mở':'Đã thu'} môn ${course(t.dataset.cid)?.code||''} cho ${u.email}`)}
     if(t.dataset.act==='td'){await B.updateUser(u.uid,{disabled:t.checked});u.disabled=t.checked;toast(t.checked?'Đã khóa '+u.email:'Đã mở khóa '+u.email)}renderStats()}catch(err){t.checked=!t.checked;toast(err.message)}});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='af')submitAuth(e.target);else if(e.target.id==='cf')saveCourseForm(e.target)});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='af')submitAuth(e.target);else if(e.target.getAttribute('id')==='cf')saveCourseForm(e.target)});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.prot')&&!e.target.closest('textarea,.CodeMirror'))e.preventDefault()});
 document.addEventListener('copy',e=>{if(e.target.closest&&e.target.closest('.prot')&&!e.target.closest('textarea,.CodeMirror'))e.preventDefault()});
 
